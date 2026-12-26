@@ -1,19 +1,84 @@
-# Graph-Split-SAT-Solver
-The program models the problem of a graph to be split into exactly three sets, based on problem constraints, to a boolean satisfiability problem (SAT) and uses SAT solver to find and present a solution, if exists.
+# Graph Split SAT Solver
 
-## Problem
-The solution to the problem is to split the graph into exactly three sets, where nodes connected with positive edge are in the same set, and nodes with negative are in different. 
+Splits a signed graph into exactly three sets by encoding the constraints as a Boolean satisfiability (SAT) problem in CNF and solving it with the Lingeling SAT solver, in Java.
 
-## About the program
-There are the following options to be given as arguments to the program:
-+ In case the first argument equals 0, the program promts user to give the path to the graph.txt file containing the following parameters, in the order shown below, each ending with newline:
-  1. Number of nodes
-  2. Percentage of negative-value edges
-  3. Percentage of positive-value edges
-  4. Graph density
-  5. Adjacency Matrix
-  6. Adjacency Matrix with sign of each edge
-  
-+ In case the first argument equals 1, the program generates a random graph based on the number of nodes, density of graph, precentage of positive and negative edges, that the user will be promted to enter
+**Course project** · 2019 · Java · SAT · MIT · Archived
 
-The program converts the problem into CNF (Conjunctive normal form) in order to be given in a SAT problem solver. Presents the solution from the SAT problem solver.
+## Overview
+
+Each edge of the graph is positive or negative. The task is to split the nodes into exactly three non-empty sets so that:
+
+- nodes joined by a **positive** edge are in the **same** set;
+- nodes joined by a **negative** edge are in **different** sets.
+
+The program reduces this problem to Boolean satisfiability [1], writes it in conjunctive normal form (CNF), passes it to a SAT solver [2], and reads back a split if one exists.
+
+## Method
+
+### Encoding
+
+Each node gets three Boolean variables, one per set. The clauses state that:
+
+1. every node is in exactly one set;
+2. nodes joined by a positive edge are in the same set;
+3. nodes joined by a negative edge are not both in the same set;
+4. every set contains at least one node.
+
+The clauses are written to `output.cnf` in the standard DIMACS CNF format; for example, a 15-node graph gives 45 variables.
+
+### Solving
+
+The program runs Lingeling on the CNF file and turns the satisfying assignment, if there is one, back into the three sets.
+
+## Getting started
+
+### Requirements
+
+- A Java JDK
+- The [Lingeling](https://fmv.jku.at/lingeling/) SAT solver, built so that its binary is at `../lingeling_solver/lingeling`, next to this repository (set in `PATH_SAT_SOLVER` in `GraphSplit.java`)
+
+### Run
+
+From the repository root:
+
+```bash
+javac -d ./bin ./src/io/github/ghadj/graphsplit/*.java
+java -cp ./bin io.github.ghadj.graphsplit.GraphSplit 0   # read a graph from a file
+java -cp ./bin io.github.ghadj.graphsplit.GraphSplit 1   # generate a random graph
+```
+
+With `0`, the program asks for the path to a graph file. With `1`, it asks for the number of nodes, the graph density and the percentages of positive and negative edges, and saves the generated graph to `graph_out.txt`.
+
+### Graph file format
+
+Each item on its own line, in this order:
+
+1. number of nodes
+2. percentage of negative edges
+3. percentage of positive edges
+4. graph density
+5. adjacency matrix
+6. adjacency matrix with the sign of each edge
+
+Example graphs are in `examples/`.
+
+## Repository structure
+
+```
+src/io/github/ghadj/graphsplit/
+  GraphSplit.java    graph input, CNF encoding, solver call, output
+examples/            example graphs, a generated graph and its CNF file
+```
+
+## Context
+
+Developed in 2019 as a course project.
+
+## References
+
+1. S. A. Cook. The complexity of theorem-proving procedures. *Proceedings of the Third Annual ACM Symposium on Theory of Computing (STOC '71)*, pp. 151–158, 1971. [doi:10.1145/800157.805047](https://doi.org/10.1145/800157.805047)
+2. A. Biere. [Lingeling](https://fmv.jku.at/lingeling/) SAT solver.
+
+## License
+
+[MIT](LICENSE) © 2019 Georgios Hadjiantonis
