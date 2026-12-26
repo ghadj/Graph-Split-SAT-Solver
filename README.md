@@ -77,7 +77,7 @@ Developed in 2019 as a course project.
 ## References
 
 1. S. A. Cook. The complexity of theorem-proving procedures. *Proceedings of the Third Annual ACM Symposium on Theory of Computing (STOC '71)*, pp. 151–158, 1971. [doi:10.1145/800157.805047](https://doi.org/10.1145/800157.805047)
-2. A. Biere. [Lingeling](https://fmv.jku.at/lingeling/) SAT solver.
+2. A. Biere. Lingeling, Plingeling and Treengeling. *fmv.jku.at*. [fmv.jku.at/lingeling](https://fmv.jku.at/lingeling/)
 
 ## License
 
